@@ -1,0 +1,129 @@
+{
+  "info": {
+    "name": "Syncate API - QA Checks",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Template API checks for Syncate's backend. Adjust routes and fields to the actual API before use."
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000"
+    },
+    {
+      "key": "token",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Profile",
+      "item": [
+        {
+          "name": "Save cycle profile",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/profile/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "profile"
+              ]
+            },
+            "description": "Expect 200/201; 400 for cycle_length outside 21-35",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"last_period_start\": \"2026-11-01\",\n  \"cycle_length\": 28,\n  \"period_length\": 5\n}"
+            }
+          }
+        },
+        {
+          "name": "Get prediction",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/prediction/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "prediction"
+              ]
+            },
+            "description": "Expect next predicted period = last start + cycle length, leap years handled"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Cycle Logs",
+      "item": [
+        {
+          "name": "Log a period",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/cycles/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "cycles"
+              ]
+            },
+            "description": "Expect 201; 400 when end_date is before start_date or the date is in the future",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"start_date\": \"2026-11-01\",\n  \"end_date\": \"2026-11-05\"\n}"
+            }
+          }
+        },
+        {
+          "name": "List cycle history",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/cycles/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "cycles"
+              ]
+            },
+            "description": "Expect 200 with all logged cycles and the average cycle length"
+          }
+        }
+      ]
+    }
+  ]
+}
