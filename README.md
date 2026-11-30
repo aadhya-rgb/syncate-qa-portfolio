@@ -1,5 +1,3 @@
-<p align="center"><img src="banner.png" alt="Syncate QA Portfolio" width="100%"></p>
-
 # Syncate — QA Portfolio
 
 Syncate is my period tracking app, and this is the testing work I did on it. Most of my time went into the prediction maths. A period app that predicts the wrong date is useless, so the test cases lean hard on cycle lengths, month boundaries, and leap years.
