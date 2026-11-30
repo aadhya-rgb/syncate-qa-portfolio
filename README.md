@@ -1,32 +1,21 @@
 <p align="center"><img src="banner.png" alt="Syncate QA Portfolio" width="100%"></p>
 
-<p align="center">
-<img src="https://img.shields.io/badge/Manual%20Testing-E75480" alt="Manual Testing">
-<img src="https://img.shields.io/badge/Jira-E75480" alt="Jira">
-<img src="https://img.shields.io/badge/Postman-E75480" alt="Postman">
-<img src="https://img.shields.io/badge/JMeter-E75480" alt="JMeter">
-</p>
+# Syncate — QA Portfolio
 
-# Syncate - QA Portfolio
+Syncate is my period tracking app, and this is the testing work I did on it. Most of my time went into the prediction maths. A period app that predicts the wrong date is useless, so the test cases lean hard on cycle lengths, month boundaries, and leap years.
 
-This is my QA work on Syncate, my period tracking app. I spent most of my testing time on the prediction maths, because a period app that predicts the wrong date is useless, so the cases lean hard on cycle lengths, month boundaries and leap years.
+## What's in here
 
-## What this portfolio shows
-- A test plan covering scope, approach, entry/exit criteria and risks
-- 26 documented test cases using equivalence partitioning, boundary value analysis and error guessing
-- 6 defect reports written in a standard format (severity, priority, steps to reproduce, expected vs actual)
-- An execution report for the documented test cycle
-- A Postman collection with basic API checks for the profile, prediction and cycle-log endpoints
+- **Test_Plan** — scope, approach, entry and exit criteria, risks
+- **Test_Cases.xlsx** — 26 cases, written with equivalence partitioning, boundary value analysis, and error guessing
+- **Bug_Reports.xlsx** — 6 defects, each with severity, priority, and steps to reproduce
+- **Test_Execution_Report.xlsx** — the results of the documented test cycle
+- **Postman_Collection.json** — basic API checks for the profile, prediction, and cycle-log endpoints
 
-## Testing summary (documented cycle)
-| Total cases | Passed | Failed | Blocked | Pass rate |
-|---|---|---|---|---|
-| 26 | 21 | 4 | 1 | 81% |
+## How the cycle went
 
-Failed cases are linked to open defects in Bug_Reports.xlsx. Fixed defects were retested and closed.
+26 cases run: 21 passed, 4 failed, 1 blocked. The failed cases are tied to the open defects in the bug report file. Defects that got fixed were retested before closing.
 
-## Tools used
-Jira (defect tracking), Postman (API checks), Apache JMeter (basic performance checks), browser developer tools, Excel / Google Sheets (test documentation).
+## Tools
 
-## Note
-Execution results document one test cycle. Before presenting this portfolio, re-run the cases on the current build and update the execution report and defect statuses to match what you find.
+Jira for defect tracking, Postman for API checks, JMeter for basic performance checks, and Excel for the test documentation.
